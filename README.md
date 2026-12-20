@@ -1,4 +1,4 @@
-# NASDAQ TotalView-ITCH 5.0 Level 3 Order Book
+### nasdaq totalview-itch 5.0 level 3 order book
 
 A C++23 implementation of a NASDAQ TotalView-ITCH 5.0 binary feed parser and Level 3 (L3) order book reconstruction engine. It reads historical exchange data, decodes individual order events, and incrementally reconstructs the order book for each symbol.
 
