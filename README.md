@@ -23,6 +23,25 @@ The following order-related message types are handled:
 | D | Delete | Remove an existing order entirely |
 | U | Replace | Replace an existing order with a new reference number, quantity, and potentially a different price |
 
+### Individual Order Tracking
+All message types are stored in the same 'Order' struct containing a reference number, price, remaining shares, stock ID, side, price-level ID, and other relevant fields
+needed for specific message types.
+
+```cpp
+struct alignas(64) Order {
+    uint64_t t_ingress;
+    uint64_t reference_number;
+    uint64_t new_reference_number;
+    uint32_t price_level;
+    uint32_t prev = INVALID_ID;
+    uint32_t next = INVALID_ID;
+    uint32_t shares;
+    uint32_t price;
+    uint16_t stock_locate;
+    char type;
+    char side;
+};
+```
 Unsupported message types are skipped. The parser extracts the fields required for order book reconstruction rather than maintaining every category of ITCH market data.
 
 ## Order Book Architecture
