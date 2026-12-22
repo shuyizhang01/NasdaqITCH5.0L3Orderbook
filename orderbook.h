@@ -135,7 +135,7 @@ private:
     alignas(64) std::atomic<std::size_t> dequeue{};
 public:
     MPMCQueue() {
-        for (std::size_t i; i < Capacity; ++i) {
+        for (std::size_t i{ 0 }; i < Capacity; ++i) {
             buffer[i].sequence.store(i, std::memory_order_relaxed);
         }
     }
