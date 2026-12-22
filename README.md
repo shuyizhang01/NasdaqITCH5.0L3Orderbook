@@ -78,11 +78,6 @@ Instead of maintaining sorted vectors or tree-based price maps, the implementati
 | L1 | 21–6 | 16 bits | `(price >> 6) & 0xFFFF` |
 | L0 | 5–0 | 6 bits | `price & 0x3F` |
 
-- **L2:** Selects a large price block.
-- **L1:** Selects one of 65,536 64-price sub-blocks within L2.
-- **L0:** Selects one of 64 individual price slots within L1.
-
-
 - **L2:** Selects a large price block using `price / 2^22`.
 - **L1:** Selects a 64-price block within L2 using `(price % 2^22) / 64`.
 - **L0:** Selects the individual price slot using `price % 64`.
