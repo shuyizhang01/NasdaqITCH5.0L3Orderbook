@@ -61,7 +61,27 @@ The hash map stores 32-bit allocator IDs rather than pointers to order objects.
 
 Each symbol maintains separate bid and ask price indexes.
 
-Instead of maintaining sorted vectors or tree-based price maps, the implementation uses a three-level sparse price index:
+Instead of maintaining sorted vectors or tree-based price maps, the implementation uses a three-level sparse price index.
+
+```text
+ Bit:  31 30 29 28 27 26 25 24 23 22 | 21 20 19 18 17 16 15 14 13 12 11 10  9  8  7  6 |  5  4  3  2  1  0
+      +-------------------------------+-----------------------------------------------+---------------------+
+      |              L2               |                      L1                       |         L0          |
+      +-------------------------------+-----------------------------------------------+---------------------+
+      |            10 bits             |                   16 bits                    |       6 bits        |
+      +-------------------------------+-----------------------------------------------+---------------------+
+```
+
+| Level | Bit positions | Width | Index calculation |
+|---|---|---:|---|
+| L2 | 31–22 | 10 bits | `price >> 22` |
+| L1 | 21–6 | 16 bits | `(price >> 6) & 0xFFFF` |
+| L0 | 5–0 | 6 bits | `price & 0x3F` |
+
+- **L2:** Selects a large price block.
+- **L1:** Selects one of 65,536 64-price sub-blocks within L2.
+- **L0:** Selects one of 64 individual price slots within L1.
+
 
 - **L2:** Selects a large price block using `price / 2^22`.
 - **L1:** Selects a 64-price block within L2 using `(price % 2^22) / 64`.
